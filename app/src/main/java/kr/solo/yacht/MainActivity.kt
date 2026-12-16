@@ -19,7 +19,11 @@ private const val TAG = "YachtRoll"
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // 게임 배경은 기기의 화면 모드와 무관하게 항상 어둡다.
+        enableEdgeToEdge(
+            statusBarStyle = androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        )
         val prefs = getSharedPreferences("records", MODE_PRIVATE)
         setContent {
             MaterialTheme(colorScheme = darkColorScheme(
