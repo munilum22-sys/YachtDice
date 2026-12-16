@@ -1,0 +1,63 @@
+package kr.solo.yacht
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class GameTest {
+    @Test fun straightIgnoresOrderAndDuplicates() {
+        val hand = listOf(5, 2, 2, 3, 4)
+        assertEquals(15, Slot.SMALL.points(hand))
+        assertEquals(0, Slot.LARGE.points(hand))
+        assertEquals(30, Slot.LARGE.points(listOf(6, 4, 3, 2, 5)))
+        assertEquals(0, Slot.SMALL.points(listOf(1, 2, 3, 5, 6)))
+    }
+
+    @Test fun fullHouseRequiresTwoValues() {
+        val same = List(5) { 6 }
+        assertEquals(50, Slot.YACHT.points(same))
+        assertEquals(30, Slot.FOUR.points(same))
+        assertEquals(0, Slot.FULL.points(same))
+        assertEquals(17, Slot.FULL.points(listOf(5, 1, 5, 1, 5)))
+    }
+
+    @Test fun bonusStartsAt63() {
+        val upper = Slot.entries.take(6).associateWith { it.face!! * 3 }
+        assertEquals(98, Game(scores = upper).total)
+        assertEquals(62, Game(scores = upper + (Slot.ONES to 2)).total)
+    }
+
+    @Test fun heldDieAndRollLimit() {
+        val first = Game().startRoll { 1 }.advance(1).hold(2)
+        val second = first.startRoll { 4 }.advance(1)
+        assertEquals(listOf(4, 4, 1, 4, 4), second.dice)
+        val third = second.startRoll().advance(1)
+        assertFalse(third.canRoll)
+        assertEquals(third, third.startRoll())
+        assertEquals(third, third.hold(2))
+        assertFalse((0..4).fold(first.copy(held = emptySet())) { g, i -> g.hold(i) }.canRoll)
+    }
+
+    @Test fun noDoubleRollOrPrematureScore() {
+        val initial = Game()
+        assertEquals(initial, initial.record(Slot.ONES))
+        val busy = initial.startRoll()
+        assertEquals(busy, busy.startRoll())
+        assertEquals(busy, busy.record(Slot.CHOICE))
+        val paused = busy.copy(paused = true)
+        assertEquals(paused, paused.advance(1))
+    }
+
+    @Test fun completeGameWithZeroScores() {
+        var g = Game()
+        for (slot in Slot.entries) {
+            g = g.startRoll { 6 }.advance(1)
+            if (slot != Slot.ONES) assertEquals(g, g.record(Slot.ONES))
+            g = g.record(slot)
+            assertEquals(0, g.rolls)
+            assertTrue(g.held.isEmpty())
+        }
+        assertTrue(g.over)
+        assertEquals(140, g.total)
+        assertFalse(g.canRoll)
+    }
+}
