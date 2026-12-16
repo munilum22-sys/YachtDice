@@ -59,8 +59,12 @@ data class Game(
         else -> dice[index]
     }
 
+    // 마지막 굴림 후에도 기존 고정은 해제할 수 있다. 굴림 횟수는 바뀌지 않는다.
+    fun canToggleHold(index: Int) =
+        canScore && index in dice.indices && (rolls < 3 || index in held)
+
     fun hold(index: Int): Game {
-        if (!canScore || rolls == 3 || index !in dice.indices) return this
+        if (!canToggleHold(index)) return this
         return copy(held = if (index in held) held - index else held + index)
     }
 

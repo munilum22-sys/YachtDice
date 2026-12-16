@@ -44,8 +44,41 @@ class GameTest {
         val third = second.startRoll().advance(1)
         assertFalse(third.canRoll)
         assertEquals(third, third.startRoll())
-        assertEquals(third, third.hold(2))
+        assertTrue(third.hold(2).held.isEmpty())
         assertFalse((0..4).fold(first.copy(held = emptySet())) { g, i -> g.hold(i) }.canRoll)
+    }
+
+    @Test fun releaseFirstHeldDieAfterLastRoll() {
+        val first = Game().startRoll { 6 }.advance(1).hold(1).hold(3)
+        val last = first.startRoll { 4 }.advance(1).startRoll { 2 }.advance(1)
+        assertTrue(last.canToggleHold(1))
+        val released = last.hold(1)
+        assertEquals(setOf(3), released.held)
+        assertEquals(last.dice, released.dice)
+        assertEquals(3, released.rolls)
+        assertFalse(released.canToggleHold(1))
+        assertEquals(released, released.hold(1))
+        val clear = released.hold(3)
+        assertTrue(clear.held.isEmpty())
+        assertFalse(clear.canRoll)
+        assertEquals(clear, clear.startRoll())
+        assertEquals(last.record(Slot.CHOICE), clear.record(Slot.CHOICE))
+    }
+
+    @Test fun releasedDieParticipatesInNextRoll() {
+        val one = Game().startRoll { 1 }.advance(1)
+        assertEquals(one, one.hold(0).hold(0))
+        val two = one.hold(0).hold(4).startRoll { 2 }.advance(1)
+        val three = two.hold(0).startRoll { 3 }.advance(1)
+        assertEquals(listOf(3, 3, 3, 3, 1), three.dice)
+    }
+
+    @Test fun noReleaseWhileRollingOrPaused() {
+        val first = Game().startRoll { 5 }.advance(1).hold(0)
+        val busy = first.startRoll()
+        val paused = first.copy(paused = true)
+        assertEquals(busy, busy.hold(0))
+        assertEquals(paused, paused.hold(0))
     }
 
     @Test fun noDoubleRollOrPrematureScore() {

@@ -52,7 +52,10 @@ fun Board(
                         val blank = value == null
                         val label = if (blank) "굴리기 전" else "${value}점 " + if (fixed) "고정" else "자유"
                         Column(Modifier.weight(1f).clip(tile)
-                            .clickable(enabled = game.canScore && game.rolls < 3) { onDie(i) }
+                            .clickable(
+                                enabled = game.canToggleHold(i),
+                                onClickLabel = if (fixed) "고정 해제" else "고정"
+                            ) { onDie(i) }
                             .semantics { contentDescription = "${i + 1}번 주사위 $label" },
                             horizontalAlignment = Alignment.CenterHorizontally) {
                             val tilt = if (!moving) 0f else if ((game.frame + i) % 2 == 0) 9f else -9f
@@ -71,8 +74,10 @@ fun Board(
                     game.over -> "12개 항목을 모두 채웠어요!"
                     game.rolling -> "주사위를 굴리고 있어요"
                     game.rolls == 0 -> "주사위 5개를 굴려 보세요"
+                    game.rolls == 3 && game.held.isNotEmpty() -> "금색을 눌러 고정을 풀거나 점수를 기록하세요"
                     game.rolls == 3 -> "점수판에서 기록할 칸을 고르세요"
                     game.held.size == 5 -> "고정을 풀거나 점수를 기록하세요"
+                    game.held.isNotEmpty() -> "금색 주사위를 다시 누르면 고정이 풀려요"
                     else -> "주사위를 눌러 고정하거나 점수를 기록하세요"
                 }
                 Text(hint, color = Paper, fontSize = 13.sp, textAlign = TextAlign.Center)
