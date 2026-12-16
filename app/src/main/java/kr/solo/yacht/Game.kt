@@ -3,15 +3,15 @@ package kr.solo.yacht
 import java.io.Serializable
 
 enum class Slot(val label: String, val rule: String) {
-    ONES("에이스", "1의 합"), TWOS("듀얼", "2의 합"),
-    THREES("트리플", "3의 합"), FOURS("쿼드", "4의 합"),
-    FIVES("펜타", "5의 합"), SIXES("식스", "6의 합"),
-    CHOICE("초이스", "모든 눈의 합"),
+    ONES("1", "1의 합"), TWOS("2", "2의 합"),
+    THREES("3", "3의 합"), FOURS("4", "4의 합"),
+    FIVES("5", "5의 합"), SIXES("6", "6의 합"),
+    TRIPLE("트리플", "같은 눈 3개 이상이면 모든 눈의 합"),
     FOUR("포카드", "같은 눈 4개 이상이면 모든 눈의 합"),
     FULL("풀하우스", "두 종류의 눈이 3개와 2개면 모든 눈의 합"),
     SMALL("스몰 스트레이트", "연속한 눈 4개 이상이면 15점"),
     LARGE("라지 스트레이트", "연속한 눈 5개면 30점"),
-    YACHT("요트", "같은 눈 5개면 50점");
+    YATZY("YATZY", "같은 눈 5개면 50점");
 
     val face get() = (ordinal + 1).takeIf { it <= 6 }
 
@@ -22,12 +22,12 @@ enum class Slot(val label: String, val rule: String) {
             (start until start + length).all { it in dice }
         }
         return when (this) {
-            CHOICE -> dice.sum()
+            TRIPLE -> if (counts.any { it >= 3 }) dice.sum() else 0
             FOUR -> if (counts.any { it >= 4 }) dice.sum() else 0
             FULL -> if (3 in counts && 2 in counts) dice.sum() else 0
             SMALL -> if (runOf(4)) 15 else 0
             LARGE -> if (runOf(5)) 30 else 0
-            YACHT -> if (5 in counts) 50 else 0
+            YATZY -> if (5 in counts) 50 else 0
             else -> error("숫자 항목은 위에서 계산")
         }
     }

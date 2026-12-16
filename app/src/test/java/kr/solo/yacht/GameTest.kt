@@ -25,7 +25,7 @@ class GameTest {
 
     @Test fun fullHouseRequiresTwoValues() {
         val same = List(5) { 6 }
-        assertEquals(50, Slot.YACHT.points(same))
+        assertEquals(50, Slot.YATZY.points(same))
         assertEquals(30, Slot.FOUR.points(same))
         assertEquals(0, Slot.FULL.points(same))
         assertEquals(17, Slot.FULL.points(listOf(5, 1, 5, 1, 5)))
@@ -62,7 +62,7 @@ class GameTest {
         assertTrue(clear.held.isEmpty())
         assertFalse(clear.canRoll)
         assertEquals(clear, clear.startRoll())
-        assertEquals(last.record(Slot.CHOICE), clear.record(Slot.CHOICE))
+        assertEquals(last.record(Slot.TRIPLE), clear.record(Slot.TRIPLE))
     }
 
     @Test fun releasedDieParticipatesInNextRoll() {
@@ -86,9 +86,35 @@ class GameTest {
         assertEquals(initial, initial.record(Slot.ONES))
         val busy = initial.startRoll()
         assertEquals(busy, busy.startRoll())
-        assertEquals(busy, busy.record(Slot.CHOICE))
+        assertEquals(busy, busy.record(Slot.TRIPLE))
         val paused = busy.copy(paused = true)
         assertEquals(paused, paused.advance(1))
+    }
+
+    @Test fun scorecardOrderMatchesBothColumns() {
+        assertEquals(
+            listOf("1", "2", "3", "4", "5", "6", "트리플", "포카드", "풀하우스",
+                "스몰 스트레이트", "라지 스트레이트", "YATZY"),
+            Slot.entries.map { it.label }
+        )
+    }
+
+    @Test fun numericThreeAndTripleScoreIndependently() {
+        val hand = listOf(3, 5, 3, 6, 3)
+        val first = Game(dice = hand, rolls = 1).record(Slot.THREES)
+        val next = first.copy(dice = hand, rolls = 1).record(Slot.TRIPLE)
+        assertEquals(9, next.upper)
+        assertEquals(20, next.scores[Slot.TRIPLE])
+        assertEquals(29, next.total)
+    }
+
+    @Test fun tripleRequiresAtLeastThreeMatchingDice() {
+        assertEquals(0, Slot.TRIPLE.points(listOf(1, 1, 2, 2, 3)))
+        assertEquals(15, Slot.TRIPLE.points(listOf(4, 4, 4, 1, 2)))
+        assertEquals(16, Slot.TRIPLE.points(listOf(4, 4, 4, 2, 2)))
+        assertEquals(21, Slot.TRIPLE.points(listOf(5, 5, 5, 5, 1)))
+        assertEquals(30, Slot.TRIPLE.points(List(5) { 6 }))
+        assertEquals(0, Slot.YATZY.points(listOf(5, 5, 5, 5, 1)))
     }
 
     @Test fun completeGameWithZeroScores() {
