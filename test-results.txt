@@ -1,0 +1,43 @@
+Yacht Dice / JVM automated tests / source 71cf773
+Gradle 8.11.1, JDK 17, :app:testDebugUnitTest
+Time values in RollLoopTest use virtual milliseconds, not device Logcat.
+
+kr.solo.yacht.GameTest tests=7 skipped=0 failures=0 errors=0
+  hidePlaceholderBeforeEachRound time=0.064s
+  fullHouseRequiresTwoValues time=0.008s
+  heldDieAndRollLimit time=0.014s
+  completeGameWithZeroScores time=0.002s
+  noDoubleRollOrPrematureScore time=0.001s
+  bonusStartsAt63 time=0.0s
+  straightIgnoresOrderAndDuplicates time=0.001s
+
+kr.solo.yacht.RollLoopTest tests=3 skipped=0 failures=0 errors=0
+  compareDelays time=0.393s
+  compareCancellationOnExit time=0.034s
+  pauseAndResume time=0.035s
+delay=40 ticks=15 virtualMs=600 dice=[5, 5, 5, 5, 5]
+delay=80 ticks=15 virtualMs=1200 dice=[5, 5, 5, 5, 5]
+delay=120 ticks=15 virtualMs=1800 dice=[5, 5, 5, 5, 5]
+cancel=false ticksAtExit=5 extraTicks=10 finished=true
+cancel=true ticksAtExit=5 extraTicks=0 finished=false
+t=0 START frame=0 rolls=1
+t=80 TICK frame=1 rolls=1
+t=160 TICK frame=2 rolls=1
+t=240 TICK frame=3 rolls=1
+t=320 TICK frame=4 rolls=1
+t=400 TICK frame=5 rolls=1
+t=410 CANCEL frame=5
+t=2410 paused frame=5 rolls=1
+t=2410 START frame=5 rolls=1
+t=2490 TICK frame=6 rolls=1
+t=2570 TICK frame=7 rolls=1
+t=2650 TICK frame=8 rolls=1
+t=2730 TICK frame=9 rolls=1
+t=2810 TICK frame=10 rolls=1
+t=2890 TICK frame=11 rolls=1
+t=2970 TICK frame=12 rolls=1
+t=3050 TICK frame=13 rolls=1
+t=3130 TICK frame=14 rolls=1
+t=3210 TICK frame=15 rolls=1
+t=3210 END dice=[4, 4, 4, 4, 4]
+
