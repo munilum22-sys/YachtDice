@@ -4,6 +4,17 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class GameTest {
+    @Test fun hidePlaceholderBeforeEachRound() {
+        val start = Game()
+        assertTrue((0..4).all { start.visibleDie(it) == null })
+        val rolled = start.startRoll { 4 }.advance(1)
+        assertTrue((0..4).all { rolled.visibleDie(it) == 4 })
+        val reroll = rolled.hold(1).startRoll { 6 }.advance(15)
+        assertEquals(4, reroll.visibleDie(1))
+        val next = rolled.record(Slot.FOURS)
+        assertTrue((0..4).all { next.visibleDie(it) == null })
+    }
+
     @Test fun straightIgnoresOrderAndDuplicates() {
         val hand = listOf(5, 2, 2, 3, 4)
         assertEquals(15, Slot.SMALL.points(hand))

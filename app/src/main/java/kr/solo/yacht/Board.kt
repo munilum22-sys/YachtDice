@@ -48,16 +48,21 @@ fun Board(
                     repeat(5) { i ->
                         val fixed = i in game.held
                         val moving = game.rolling && !fixed
-                        val value = if (moving) (game.frame * 5 + i * 3 + i / 2) % 6 + 1 else game.dice[i]
-                        val blank = game.rolls == 0
+                        val value = game.visibleDie(i)
+                        val blank = value == null
                         val label = if (blank) "굴리기 전" else "${value}점 " + if (fixed) "고정" else "자유"
                         Column(Modifier.weight(1f).clip(tile)
                             .clickable(enabled = game.canScore && game.rolls < 3) { onDie(i) }
                             .semantics { contentDescription = "${i + 1}번 주사위 $label" },
                             horizontalAlignment = Alignment.CenterHorizontally) {
                             val tilt = if (!moving) 0f else if ((game.frame + i) % 2 == 0) 9f else -9f
-                            Pips(value, if (fixed) Gold else if (blank) Color(0xFF739A9E) else Paper,
-                                Modifier.fillMaxWidth().aspectRatio(1f).padding(2.dp).rotate(tilt))
+                            val dieSize = Modifier.fillMaxWidth().aspectRatio(1f).padding(2.dp).rotate(tilt)
+                            if (value == null) {
+                                Box(dieSize.background(Color(0xFF285861), tile)
+                                    .border(1.dp, Color(0xFF528089), tile), contentAlignment = Alignment.Center) {
+                                    Text("?", color = Paper, fontSize = 22.sp, fontWeight = Bold)
+                                }
+                            } else Pips(value, if (fixed) Gold else Paper, dieSize)
                             Text(if (fixed) "고정" else " ", color = Gold, fontSize = 12.sp, fontWeight = Bold)
                         }
                     }

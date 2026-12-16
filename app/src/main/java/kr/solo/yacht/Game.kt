@@ -52,6 +52,13 @@ data class Game(
     val bonus get() = if (upper >= 63) 35 else 0
     val total get() = scores.values.sum() + bonus
 
+    // 초기값 1~5가 스트레이트로 보이지 않도록 첫 굴림 전에는 눈을 숨긴다.
+    fun visibleDie(index: Int): Int? = when {
+        rolls == 0 -> null
+        rolling && index !in held -> (frame * 5 + index * 3 + index / 2) % 6 + 1
+        else -> dice[index]
+    }
+
     fun hold(index: Int): Game {
         if (!canScore || rolls == 3 || index !in dice.indices) return this
         return copy(held = if (index in held) held - index else held + index)
