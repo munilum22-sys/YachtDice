@@ -1,20 +1,23 @@
-Yacht Dice / JVM automated tests / source 357bdda
+Yacht Dice / JVM automated tests / source 17e1a44
 Gradle 8.11.1, JDK 17, :app:testDebugUnitTest
 Time values in RollLoopTest use virtual milliseconds, not device Logcat.
 
-kr.solo.yacht.GameTest tests=7 skipped=0 failures=0 errors=0
-  hidePlaceholderBeforeEachRound time=0.082s
-  fullHouseRequiresTwoValues time=0.015s
-  heldDieAndRollLimit time=0.028s
-  completeGameWithZeroScores time=0.007s
-  noDoubleRollOrPrematureScore time=0.0s
-  bonusStartsAt63 time=0.001s
-  straightIgnoresOrderAndDuplicates time=0.0s
+kr.solo.yacht.GameTest tests=10 skipped=0 failures=0 errors=0
+  releaseFirstHeldDieAfterLastRoll time=0.131s
+  hidePlaceholderBeforeEachRound time=0.009s
+  fullHouseRequiresTwoValues time=0.001s
+  heldDieAndRollLimit time=0.022s
+  releasedDieParticipatesInNextRoll time=0.001s
+  completeGameWithZeroScores time=0.002s
+  noDoubleRollOrPrematureScore time=0.001s
+  bonusStartsAt63 time=0.003s
+  noReleaseWhileRollingOrPaused time=0.002s
+  straightIgnoresOrderAndDuplicates time=0.001s
 
 kr.solo.yacht.RollLoopTest tests=3 skipped=0 failures=0 errors=0
-  compareDelays time=0.698s
-  compareCancellationOnExit time=0.14s
-  pauseAndResume time=0.138s
+  compareDelays time=0.385s
+  compareCancellationOnExit time=0.043s
+  pauseAndResume time=0.039s
 delay=40 ticks=15 virtualMs=600 dice=[5, 5, 5, 5, 5]
 delay=80 ticks=15 virtualMs=1200 dice=[5, 5, 5, 5, 5]
 delay=120 ticks=15 virtualMs=1800 dice=[5, 5, 5, 5, 5]
