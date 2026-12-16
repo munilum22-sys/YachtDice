@@ -6,8 +6,8 @@
 
 1. [Android Studio](https://developer.android.com/studio)를 설치하고 첫 실행 설정을 마칩니다. SDK Manager에서 Android SDK Platform 35와 Android SDK Build-Tools 35.0.0을 설치합니다.
 2. 시작 화면에서 **Open**을 누르고 이 파일과 `settings.gradle.kts`가 함께 있는 **YachtDice** 폴더를 엽니다. 이미 다른 프로젝트를 열었다면 **File → Open**을 씁니다.
-3. Gradle 동기화가 끝나기까지 기다립니다. 처음에는 인터넷 연결이 필요합니다. Gradle JDK는 Android Studio 내장 JDK 17 또는 21을 사용합니다.
-4. **Device Manager → Create Virtual Device**에서 휴대폰과 API 35 시스템 이미지를 선택해 가상 기기를 만듭니다. Android 8.0 이상 실기기도 가능합니다.
+3. Gradle 동기화가 끝나기까지 기다립니다. 처음에는 인터넷 연결이 필요합니다. Gradle JDK는 JDK 17을 권장합니다. 이 PC의 프로젝트는 전용 JDK 17을 사용하도록 설정했습니다. 내장 JDK 25로 변경하면 Gradle 8.11.1과 호환되지 않습니다.
+4. **Device Manager → Create Virtual Device**에서 휴대폰과 API 35 시스템 이미지를 선택해 가상 기기를 만듭니다. 이미 만들어 둔 Medium Phone API 37.0이나 Android 8.0 이상 실기기도 가능합니다.
 5. 상단 실행 대상에서 `app`과 기기를 선택한 뒤 ▶ Run을 누릅니다. [공식 실행 안내](https://developer.android.com/studio/run?hl=ko)
 6. APK를 다시 만들 때는 프로젝트 터미널에서 `./gradlew.bat assembleDebug`를 실행합니다. 결과는 `app/build/outputs/apk/debug/app-debug.apk`입니다. 다른 PC에서 만든 디버그 APK와 서명이 다르면 기존 앱을 제거하고 다시 설치해야 할 수 있습니다. 이때 앱에 저장된 최고 기록도 지워집니다.
 
